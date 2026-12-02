@@ -1,0 +1,235 @@
+{
+  "lastSyncedAt": "2026-12-02T05:00:32Z",
+  "source": "github-actions-sync",
+  "pinnedRepoNames": [
+    "movie-s",
+    "-road-safety-with-AI-driven-traffic-accident-analysis-and-prediction",
+    "pro_1_calculator",
+    "Todo_daily_check",
+    "code_with.A",
+    "Online-Advertisement-Click-Prediction"
+  ],
+  "user": {
+    "name": "Antony C P",
+    "login": "antony2904",
+    "bio": "Python Full Stack Developer",
+    "company": "Skillpod",
+    "location": "Kochi",
+    "public_repos": 19,
+    "followers": 0,
+    "following": 1,
+    "avatar_url": "https://avatars.githubusercontent.com/u/123981236?v=4",
+    "html_url": "https://github.com/antony2904"
+  },
+  "repos": [
+    {
+      "name": "Online-Advertisement-Click-Prediction",
+      "html_url": "https://github.com/antony2904/Online-Advertisement-Click-Prediction",
+      "description": "To predict whether a user is likely to click an online advertisement based on demographic information and internet usage behaviour.  \ud83d\udee0\ufe0f Technologies Used:  Python  Pandas & NumPy  Matplotlib & Seaborn  Scikit-learn  Streamlit  \ud83e\udd16 Machine Learning Algorithm: Logistic Regression \u2013 a supervised learning algorithm used for binary classification.",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-11-13T12:01:35Z",
+      "topics": []
+    },
+    {
+      "name": "pro_1_calculator",
+      "html_url": "https://github.com/antony2904/pro_1_calculator",
+      "description": "\ud83e\uddee Calculator  A clean, reliable calculator designed for accurate arithmetic operations, intuitive input parsing, and instant error handling.By using FastAPI",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-10-06T11:27:47Z",
+      "topics": []
+    },
+    {
+      "name": "Todo_daily_check",
+      "html_url": "https://github.com/antony2904/Todo_daily_check",
+      "description": "High-performance Todo & Daily Check API built using FastAPI, Pydantic, and Uvicorn. Features automated Swagger documentation, input validation, and asynchronous endpoints.",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-10-06T11:25:01Z",
+      "topics": []
+    },
+    {
+      "name": "movie-s",
+      "html_url": "https://github.com/antony2904/movie-s",
+      "description": "Entertainment platform for movies",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-10-05T04:53:47Z",
+      "topics": []
+    },
+    {
+      "name": "code_with.A",
+      "html_url": "https://github.com/antony2904/code_with.A",
+      "description": "Personal Portfolio",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-10-05T04:52:38Z",
+      "topics": []
+    },
+    {
+      "name": "-road-safety-with-AI-driven-traffic-accident-analysis-and-prediction",
+      "html_url": "https://github.com/antony2904/-road-safety-with-AI-driven-traffic-accident-analysis-and-prediction",
+      "description": "Enhancing road safety with AI-driven traffic accident analysis and prediction",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-08-09T07:26:11Z",
+      "topics": []
+    },
+    {
+      "name": "antony2904.github.io",
+      "html_url": "https://github.com/antony2904/antony2904.github.io",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-02T04:54:29Z",
+      "topics": []
+    },
+    {
+      "name": "module-2",
+      "html_url": "https://github.com/antony2904/module-2",
+      "description": "Ai&ML",
+      "language": "Jupyter Notebook",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-11-10T07:27:12Z",
+      "topics": []
+    },
+    {
+      "name": "Bank_account_management_system",
+      "html_url": "https://github.com/antony2904/Bank_account_management_system",
+      "description": "Bank management system using Object-oriented-Programming concept in python",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-10-14T06:10:52Z",
+      "topics": []
+    },
+    {
+      "name": "module-1-python",
+      "html_url": "https://github.com/antony2904/module-1-python",
+      "description": "Ai&ML",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-10-13T07:33:28Z",
+      "topics": []
+    },
+    {
+      "name": "data_lst",
+      "html_url": "https://github.com/antony2904/data_lst",
+      "description": "Numpy by using jupyter boook",
+      "language": "Jupyter Notebook",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-10-13T07:24:17Z",
+      "topics": []
+    },
+    {
+      "name": "assingment_1",
+      "html_url": "https://github.com/antony2904/assingment_1",
+      "description": "AI & ML Assignment 1: Comprehensive solutions covering foundational AI/ML theoretical concepts alongside core Python programming exercises and problem-solving scripts.",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-10-12T17:10:49Z",
+      "topics": []
+    },
+    {
+      "name": "fastapi",
+      "html_url": "https://github.com/antony2904/fastapi",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-09-30T05:40:04Z",
+      "topics": []
+    },
+    {
+      "name": "Fastapi_tasks",
+      "html_url": "https://github.com/antony2904/Fastapi_tasks",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-09-30T05:37:19Z",
+      "topics": []
+    },
+    {
+      "name": "E-commerce",
+      "html_url": "https://github.com/antony2904/E-commerce",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-08-09T07:31:32Z",
+      "topics": []
+    },
+    {
+      "name": "ToDo",
+      "html_url": "https://github.com/antony2904/ToDo",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-08-09T07:30:51Z",
+      "topics": []
+    },
+    {
+      "name": "gushwork-assignment",
+      "html_url": "https://github.com/antony2904/gushwork-assignment",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-03-20T18:13:49Z",
+      "topics": []
+    },
+    {
+      "name": "skillstackweb",
+      "html_url": "https://github.com/antony2904/skillstackweb",
+      "description": null,
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2025-09-02T15:50:54Z",
+      "topics": []
+    },
+    {
+      "name": "portfolio",
+      "html_url": "https://github.com/antony2904/portfolio",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2025-08-23T11:07:20Z",
+      "topics": []
+    }
+  ]
+}

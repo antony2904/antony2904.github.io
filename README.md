@@ -1,15 +1,18 @@
 # Antony C P — Developer Portfolio
 
-Interactive, animated portfolio built from Antony C P's LinkedIn profile and live-connected to the GitHub REST API (`antony2904`).
+Interactive, animated portfolio built from Antony C P's LinkedIn profile and auto-synced with GitHub (`antony2904`).
 
 ## Features
 - **Interactive Animations:** HTML5 neural-constellation background, role typewriter, scroll-reveal staggers, animated timeline rail, 3D tilt & cursor spotlight cards, and magnetic CTAs (`prefers-reduced-motion` supported).
-- **Live GitHub Integration:** Fetches real-time profile stats, repository metadata, and language breakdown from `https://api.github.com/users/antony2904` with session caching and verified snapshot fallback.
-- **LinkedIn Profile Sections:** About, Experience timeline, Education, Technical Skills Matrix, and 11 verifiable Credentials (10 Google Cloud badges + Inmakes Python Full Stack certificate).
-- **Zero-Build Static Hosting:** Pure HTML5, CSS3, and ES Modules—ready for instant GitHub Pages deployment.
+- **Auto-Update System (`GitHub + LinkedIn`):**
+  - **Client-Side Auto-Sync (`js/sync.js` & `autoUpdatePortfolio()`):** Syncs live GitHub profile/repos and `data/linkedin.json` on load, every 15 minutes while open, on tab refocus, and on-demand via the **Sync Now** button.
+  - **Scheduled GitHub Actions Auto-Sync (`.github/workflows/auto-sync.yml`):** Runs daily (`cron`) and on-demand (`workflow_dispatch`) to refresh `data/github.json` using `scripts/sync_portfolio.py` so repositories, pinned projects, and language stats stay current even under browser API rate limits.
+  - **LinkedIn Data Export Auto-Import (`linkedin-import/`):** Drop LinkedIn's official exported CSVs (`Profile.csv`, `Positions.csv`, `Education.csv`, `Skills.csv`, `Certifications.csv`) into `linkedin-import/` and push to `main`—GitHub Actions automatically updates `data/linkedin.json` and redeploys GitHub Pages.
+- **Zero-Build Static Hosting:** Pure HTML5, CSS3, and ES Modules—hosted directly at `https://antony2904.github.io/`.
 
-## Local Preview
+## Local Preview & Manual Sync
 ```bash
-python -m http.server 8080
+python scripts/sync_portfolio.py
+python -m http.server 8091
 ```
-Open `http://localhost:8080` in your browser.
+Open `http://localhost:8091` in your browser.

@@ -1,6 +1,6 @@
 import { FALLBACK_REPOS, PINNED_REPO_NAMES, PROFILE } from './data.js';
 
-const CACHE_KEY = 'antony_gh_cache_v1';
+const CACHE_KEY = 'antony_gh_cache_v2';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 export const LANG_COLORS = {
@@ -61,26 +61,51 @@ export function computeLanguageStats(repos) {
     }));
 }
 
-/**
- * Fetches live user and repository data from the GitHub REST API with session caching.
- */
-export async function fetchGitHubPortfolio(username = PROFILE.username) {
+async function fetchRepoSnapshot(force = false) {
   try {
-    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-    if (cachedRaw) {
-      const cached = JSON.parse(cachedRaw);
-      if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
-        return { ...cached.payload, source: 'cached' };
-      }
-    }
+    const res = await fetch(`data/github.json${force ? `?t=${Date.now()}` : ''}`, {
+      cache: force ? 'no-store' : 'default',
+    });
+    if (!res.ok) return null;
+    return await res.json();
   } catch {
-    // Ignore storage access errors in restricted contexts
+    return null;
+  }
+}
+
+/**
+ * Fetches live user and repository data from the GitHub REST API,
+ * backed by GitHub Actions data/github.json and verified static fallback.
+ */
+export async function fetchGitHubPortfolio(
+  username = PROFILE.username,
+  { force = false } = {},
+) {
+  if (!force) {
+    try {
+      const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
+          return { ...cached.payload, source: 'cached' };
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    }
   }
 
+  const snapshotPromise = fetchRepoSnapshot(force);
+
   try {
-    const [userRes, reposRes] = await Promise.all([
-      fetch(`https://api.github.com/users/${username}`),
-      fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`),
+    const [userRes, reposRes, snapshot] = await Promise.all([
+      fetch(`https://api.github.com/users/${username}`, {
+        cache: force ? 'no-store' : 'default',
+      }),
+      fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`, {
+        cache: force ? 'no-store' : 'default',
+      }),
+      snapshotPromise,
     ]);
 
     if (!userRes.ok || !reposRes.ok) {
@@ -89,15 +114,21 @@ export async function fetchGitHubPortfolio(username = PROFILE.username) {
 
     const user = await userRes.json();
     const repos = await reposRes.json();
+    const pinnedSet = new Set(snapshot?.pinnedRepoNames || [...PINNED_REPO_NAMES]);
 
     const sortedRepos = [...repos].sort((a, b) => {
-      const aPinned = PINNED_REPO_NAMES.has(a.name) ? 1 : 0;
-      const bPinned = PINNED_REPO_NAMES.has(b.name) ? 1 : 0;
+      const aPinned = pinnedSet.has(a.name) ? 1 : 0;
+      const bPinned = pinnedSet.has(b.name) ? 1 : 0;
       if (aPinned !== bPinned) return bPinned - aPinned;
       return new Date(b.updated_at) - new Date(a.updated_at);
     });
 
-    const payload = { user, repos: sortedRepos };
+    const payload = {
+      user,
+      repos: sortedRepos,
+      pinnedRepoNames: [...pinnedSet],
+      lastSyncedAt: new Date().toISOString(),
+    };
 
     try {
       sessionStorage.setItem(
@@ -110,7 +141,18 @@ export async function fetchGitHubPortfolio(username = PROFILE.username) {
 
     return { ...payload, source: 'live' };
   } catch (err) {
-    console.warn('GitHub live fetch unavailable, using verified snapshot:', err);
+    console.warn('GitHub live fetch unavailable, checking Actions snapshot:', err);
+    const snapshot = await snapshotPromise;
+    if (snapshot?.repos?.length) {
+      return {
+        user: snapshot.user,
+        repos: snapshot.repos,
+        pinnedRepoNames: snapshot.pinnedRepoNames || [...PINNED_REPO_NAMES],
+        lastSyncedAt: snapshot.lastSyncedAt || null,
+        source: 'actions-snapshot',
+      };
+    }
+
     return {
       user: {
         name: PROFILE.name,
@@ -122,6 +164,8 @@ export async function fetchGitHubPortfolio(username = PROFILE.username) {
         avatar_url: PROFILE.avatarUrl,
       },
       repos: FALLBACK_REPOS,
+      pinnedRepoNames: [...PINNED_REPO_NAMES],
+      lastSyncedAt: null,
       source: 'fallback',
     };
   }

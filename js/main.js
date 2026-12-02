@@ -11,8 +11,8 @@ import {
   LANG_COLORS,
   classifyRepo,
   computeLanguageStats,
-  fetchGitHubPortfolio,
 } from './github.js';
+import { runAutoUpdate, startAutoUpdateLoop } from './sync.js';
 import {
   initCounters,
   initInteractiveSurfaces,
@@ -22,7 +22,14 @@ import {
   observeReveals,
 } from './animations.js';
 
+let currentProfile = { ...PROFILE };
+let currentExperiences = [...EXPERIENCES];
+let currentEducation = [...EDUCATION];
+let currentSkillGroups = [...SKILL_GROUPS];
+let currentCertifications = [...CERTIFICATIONS];
 let allRepos = [...FALLBACK_REPOS];
+let pinnedRepoNames = new Set(PINNED_REPO_NAMES);
+
 let currentRepoFilter = 'featured';
 let currentRepoQuery = '';
 let currentCertFilter = 'all';
@@ -47,19 +54,29 @@ function formatRepoDate(iso) {
   });
 }
 
+function formatSyncTime(iso) {
+  if (!iso) return 'Just now';
+  return new Date(iso).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
 function renderEducation() {
   const container = document.getElementById('educationList');
   if (!container) return;
 
-  container.innerHTML = EDUCATION.map(
-    (edu) => `
+  container.innerHTML = currentEducation
+    .map(
+      (edu) => `
       <div class="edu-item">
         <p class="edu-item__school">${escapeHtml(edu.school)}</p>
         <p class="edu-item__degree">${escapeHtml(edu.degree)}</p>
         <span class="edu-item__meta">${escapeHtml(edu.period)}</span>
       </div>
     `,
-  ).join('');
+    )
+    .join('');
 }
 
 function renderExperience() {
@@ -67,8 +84,9 @@ function renderExperience() {
   if (!timeline) return;
 
   const rail = timeline.querySelector('.timeline__rail');
-  const cardsHtml = EXPERIENCES.map(
-    (exp, idx) => `
+  const cardsHtml = currentExperiences
+    .map(
+      (exp, idx) => `
       <article class="timeline-item glass-card reveal" data-delay="${idx * 70}">
         <span class="timeline-item__node" aria-hidden="true"></span>
         <div class="timeline-item__header">
@@ -81,44 +99,52 @@ function renderExperience() {
           <span class="timeline-item__date">${escapeHtml(exp.period)}</span>
         </div>
         <ul class="timeline-item__points">
-          ${exp.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+          ${(exp.points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
         </ul>
         <div class="timeline-item__chips">
-          ${exp.skills.map((sk) => `<span class="chip">${escapeHtml(sk)}</span>`).join('')}
+          ${(exp.skills || []).map((sk) => `<span class="chip">${escapeHtml(sk)}</span>`).join('')}
         </div>
       </article>
     `,
-  ).join('');
+    )
+    .join('');
 
   timeline.innerHTML = '';
   if (rail) timeline.appendChild(rail);
   timeline.insertAdjacentHTML('beforeend', cardsHtml);
+  observeReveals(timeline);
+  initInteractiveSurfaces(timeline);
 }
 
 function renderSkills() {
   const grid = document.getElementById('skillsGrid');
   if (!grid) return;
 
-  grid.innerHTML = SKILL_GROUPS.map(
-    (group, idx) => `
+  grid.innerHTML = currentSkillGroups
+    .map(
+      (group, idx) => `
       <article class="glass-card reveal" data-delay="${idx * 80}">
         <div class="skill-group__head">
           <h3 class="skill-group__title">${escapeHtml(group.title)}</h3>
           <span class="mono-badge">${escapeHtml(group.badge)}</span>
         </div>
         <div class="skill-group__pills">
-          ${group.items.map((item) => `<span class="skill-pill">${escapeHtml(item)}</span>`).join('')}
+          ${(group.items || []).map((item) => `<span class="skill-pill">${escapeHtml(item)}</span>`).join('')}
         </div>
       </article>
     `,
-  ).join('');
+    )
+    .join('');
+
+  observeReveals(grid);
+  initInteractiveSurfaces(grid);
 }
 
 function renderCertifications() {
   const grid = document.getElementById('certsGrid');
   if (!grid) return;
 
-  const filtered = CERTIFICATIONS.filter(
+  const filtered = currentCertifications.filter(
     (c) => currentCertFilter === 'all' || c.category === currentCertFilter,
   );
 
@@ -158,7 +184,7 @@ function renderProjects() {
   const query = currentRepoQuery.trim().toLowerCase();
 
   const filtered = allRepos.filter((repo) => {
-    const isPinned = PINNED_REPO_NAMES.has(repo.name);
+    const isPinned = pinnedRepoNames.has(repo.name);
     const category = classifyRepo(repo);
 
     if (currentRepoFilter === 'featured' && !isPinned) return false;
@@ -186,7 +212,7 @@ function renderProjects() {
 
   grid.innerHTML = filtered
     .map((repo, idx) => {
-      const isPinned = PINNED_REPO_NAMES.has(repo.name);
+      const isPinned = pinnedRepoNames.has(repo.name);
       const lang = repo.language || 'Python / Docs';
       const langColor = LANG_COLORS[repo.language] || LANG_COLORS.Other;
       const desc =
@@ -227,7 +253,7 @@ function renderProjects() {
   initInteractiveSurfaces(grid);
 }
 
-function renderGitHubTelemetry({ user, repos, source }) {
+function renderGitHubTelemetry({ user, repos, source, syncedAt }) {
   const nameEl = document.getElementById('ghName');
   const loginEl = document.getElementById('ghLogin');
   const bioEl = document.getElementById('ghBio');
@@ -252,16 +278,18 @@ function renderGitHubTelemetry({ user, repos, source }) {
     statReposEl.textContent = String(user.public_repos);
   }
 
-  const label =
-    source === 'live'
-      ? 'Live GitHub API Connected'
-      : source === 'cached'
-        ? 'GitHub API Synced'
-        : 'Verified Snapshot';
+  const labelMap = {
+    live: 'Live GitHub API Connected',
+    cached: 'GitHub API Synced',
+    'actions-snapshot': 'GitHub Actions Synced',
+    fallback: 'Verified Snapshot',
+  };
+  const label = labelMap[source] || 'Auto-Synced';
+  const timeSuffix = syncedAt ? ` · ${formatSyncTime(syncedAt)}` : '';
 
-  if (syncStatusEl) syncStatusEl.textContent = label;
+  if (syncStatusEl) syncStatusEl.textContent = `${label}${timeSuffix}`;
   if (syncBadgeEl) {
-    syncBadgeEl.innerHTML = `<span class="live-sync__pulse"></span><span>${label}</span>`;
+    syncBadgeEl.innerHTML = `<span class="live-sync__pulse"></span><span>${escapeHtml(label)}</span>`;
   }
 
   const stats = computeLanguageStats(repos);
@@ -284,6 +312,44 @@ function renderGitHubTelemetry({ user, repos, source }) {
         `,
       )
       .join('');
+  }
+}
+
+function applySyncedPortfolio({ linkedin, github, syncedAt }) {
+  currentProfile = linkedin.profile;
+  currentExperiences = linkedin.experiences;
+  currentEducation = linkedin.education;
+  currentSkillGroups = linkedin.skillGroups;
+  currentCertifications = linkedin.certifications;
+
+  allRepos = github.repos;
+  pinnedRepoNames = new Set(github.pinnedRepoNames || [...PINNED_REPO_NAMES]);
+
+  renderEducation();
+  renderExperience();
+  renderSkills();
+  renderCertifications();
+  renderGitHubTelemetry({ ...github, syncedAt });
+  renderProjects();
+}
+
+export async function autoUpdatePortfolio({ force = false } = {}) {
+  const syncBtn = document.getElementById('syncNowBtn');
+  if (syncBtn) {
+    syncBtn.classList.add('is-syncing');
+    syncBtn.disabled = true;
+  }
+
+  try {
+    return await runAutoUpdate({
+      force,
+      onSync: applySyncedPortfolio,
+    });
+  } finally {
+    if (syncBtn) {
+      syncBtn.classList.remove('is-syncing');
+      syncBtn.disabled = false;
+    }
   }
 }
 
@@ -356,14 +422,19 @@ function initFiltersAndActions() {
   const copyBtn = document.getElementById('copyEmailBtn');
   copyBtn?.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(currentProfile.email);
       copyBtn.textContent = 'Copied!';
       setTimeout(() => {
         copyBtn.textContent = 'Copy Email';
       }, 2000);
     } catch {
-      copyBtn.textContent = PROFILE.email;
+      copyBtn.textContent = currentProfile.email;
     }
+  });
+
+  const syncBtn = document.getElementById('syncNowBtn');
+  syncBtn?.addEventListener('click', () => {
+    autoUpdatePortfolio({ force: true });
   });
 }
 
@@ -382,16 +453,15 @@ async function bootstrap() {
   renderProjects();
 
   initNeuralCanvas();
-  initTypewriter(PROFILE.roles);
+  initTypewriter(currentProfile.roles);
   initScrollEffects();
   initCounters();
   observeReveals();
   initInteractiveSurfaces();
 
-  const ghData = await fetchGitHubPortfolio();
-  allRepos = ghData.repos;
-  renderGitHubTelemetry(ghData);
-  renderProjects();
+  window.autoUpdatePortfolio = autoUpdatePortfolio;
+  await autoUpdatePortfolio({ force: false });
+  startAutoUpdateLoop(autoUpdatePortfolio);
 }
 
 document.addEventListener('DOMContentLoaded', bootstrap);

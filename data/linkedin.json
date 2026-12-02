@@ -1,0 +1,263 @@
+{
+  "lastUpdated": "2026-12-02T04:40:00Z",
+  "source": "LinkedIn Profile (antony-c-p-845948274)",
+  "profile": {
+    "name": "Antony C P",
+    "username": "antony2904",
+    "headline": "Artificial Intelligence Intern @ Skillpod Academy | AI, Machine Learning, Python",
+    "location": "Kochi, Kerala, India",
+    "email": "antonychalissery2k18@gmail.com",
+    "avatarUrl": "assets/antony-portrait.jpg",
+    "linkedinUrl": "https://www.linkedin.com/in/antony-c-p-845948274/",
+    "githubUrl": "https://github.com/antony2904",
+    "instagramUrl": "https://www.instagram.com/a_t_n_phyc?igsh=MXh0eWhxdmVqbWRiMg==",
+    "followersCount": 1828,
+    "roles": [
+      "AI & Machine Learning Systems",
+      "Python Full Stack Applications",
+      "FastAPI & Django REST APIs",
+      "Google Cloud Data Pipelines"
+    ]
+  },
+  "experiences": [
+    {
+      "role": "Artificial Intelligence Intern",
+      "company": "Skillpod Academy",
+      "type": "Internship · On-site",
+      "location": "Kochi, Kerala, India",
+      "period": "Aug 2026 – Present",
+      "points": [
+        "Developed and evaluated AI/ML models to solve practical business and technical problems.",
+        "Performed data preprocessing, cleaning, exploratory analysis, and feature engineering in Python using NumPy, Pandas, Matplotlib, and Scikit-learn.",
+        "Explored Generative AI, LLMs, and AI-powered application integration while debugging and optimizing model reliability."
+      ],
+      "skills": ["Python", "Scikit-learn", "Pandas", "NumPy", "Generative AI", "LLMs"]
+    },
+    {
+      "role": "Web Developer",
+      "company": "TJ Technology Malappuram",
+      "type": "Full Stack Web",
+      "location": "Malappuram, Kerala",
+      "period": "Nov 2025 – Feb 2026",
+      "points": [
+        "Assisted the engineering team with daily operations, improving workflow efficiency by 60%.",
+        "Built and maintained full-stack features using Django, REST APIs, and React.",
+        "Participated in project reviews, stakeholder presentations, and collaborative problem-solving."
+      ],
+      "skills": ["Django", "REST APIs", "React", "Team Collaboration"]
+    },
+    {
+      "role": "Python Full Stack Developer",
+      "company": "Aleyne",
+      "type": "Full-time · Remote",
+      "location": "Malappuram, Kerala",
+      "period": "Sep 2025 – Feb 2026",
+      "points": [
+        "Engineered responsive web applications across Python backends and modern frontend stacks.",
+        "Delivered end-to-end website solutions integrating Django, Flask, JavaScript, Node.js, HTML5, and CSS3."
+      ],
+      "skills": ["Python", "Django", "Flask", "Node.js", "JavaScript", "HTML/CSS"]
+    },
+    {
+      "role": "Technical Engineer",
+      "company": "Automaton for Garage Equipments",
+      "type": "Engineering Operations",
+      "location": "Kerala, India",
+      "period": "Feb 2023 – Oct 2025",
+      "points": [
+        "Handled precision machine maintenance, diagnostics, and equipment calibration.",
+        "Managed customer support, technical troubleshooting, and day-to-day office administration."
+      ],
+      "skills": ["Calibration", "Maintenance & Repair", "Customer Support", "Operations"]
+    },
+    {
+      "role": "Full Stack Engineer",
+      "company": "Inmakes Infotech Pvt Ltd",
+      "type": "Internship / Training",
+      "location": "Kochi, Kerala",
+      "period": "Jul 2023 – Oct 2023",
+      "points": [
+        "Supported daily software team operations, boosting workflow efficiency by 20%.",
+        "Completed the intensive 3-month Python Full Stack Development program with collaborative team projects."
+      ],
+      "skills": ["Python Full Stack", "Django", "Frontend Web", "Problem Solving"]
+    }
+  ],
+  "education": [
+    {
+      "school": "Aishwarya College of Engineering and Technology, Erode",
+      "degree": "Bachelor of Computer Science (B.E./B.Tech CS)",
+      "period": "Jun 2023 – Jun 2027"
+    },
+    {
+      "school": "Inmakes Infotech Pvt Ltd",
+      "degree": "Python Full Stack Development",
+      "period": "Jul 2023 – Oct 2023 · Certified"
+    },
+    {
+      "school": "GVHSS Nandhikkara",
+      "degree": "VHSE — Computer Science & Information Technology",
+      "period": "Jun 2019 – Mar 2021 · Grade: 80%"
+    },
+    {
+      "school": "HS Arimpur",
+      "degree": "SSLC (Secondary School Leaving Certificate)",
+      "period": "Mar 2019"
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "AI, Machine Learning & Data",
+      "badge": "Core Focus",
+      "items": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Scikit-learn",
+        "Matplotlib",
+        "Seaborn",
+        "Jupyter Notebook",
+        "Streamlit",
+        "Generative AI & LLMs",
+        "Feature Engineering",
+        "Logistic Regression",
+        "Data Analytics"
+      ]
+    },
+    {
+      "title": "Backend & Full-Stack Web",
+      "badge": "Production",
+      "items": [
+        "FastAPI",
+        "Django",
+        "Flask",
+        "Pydantic",
+        "Uvicorn",
+        "REST APIs",
+        "Node.js",
+        "Object-Oriented Programming",
+        "Java",
+        "E-Commerce Systems"
+      ]
+    },
+    {
+      "title": "Frontend & UI Engineering",
+      "badge": "Web",
+      "items": [
+        "React",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "Bootstrap",
+        "Responsive Design",
+        "Marvel App",
+        "Swagger / OpenAPI"
+      ]
+    },
+    {
+      "title": "Cloud, Security & Tooling",
+      "badge": "Certified",
+      "items": [
+        "Google Cloud Data Analytics",
+        "Google Cloud Security",
+        "Git & GitHub",
+        "VS Code",
+        "Chrome DevTools",
+        "Anaconda",
+        "Trello",
+        "Slack",
+        "Google Workspace"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Put It All Together: Prepare for a Cloud Data Analyst Job",
+      "issuer": "Google",
+      "issued": "Mar 2026",
+      "credentialId": "23258799",
+      "category": "data",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/23258799"
+    },
+    {
+      "title": "The Power of Storytelling: How to Visualize Data in the Cloud",
+      "issuer": "Google",
+      "issued": "Mar 2026",
+      "credentialId": "22809735",
+      "category": "data",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/22809735"
+    },
+    {
+      "title": "Data Transformation in the Cloud",
+      "issuer": "Google",
+      "issued": "Mar 2026",
+      "credentialId": "22775936",
+      "category": "data",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/22775936"
+    },
+    {
+      "title": "Data Management and Storage in the Cloud",
+      "issuer": "Google",
+      "issued": "Mar 2026",
+      "credentialId": "22773555",
+      "category": "data",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/22773555"
+    },
+    {
+      "title": "Introduction to Data Analytics in Google Cloud",
+      "issuer": "Google",
+      "issued": "Feb 2026",
+      "credentialId": "22141290",
+      "category": "data",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/22141290"
+    },
+    {
+      "title": "Put It All Together: Prepare for a Cloud Security Analyst Job",
+      "issuer": "Google",
+      "issued": "Nov 2025",
+      "credentialId": "19941498",
+      "category": "security",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/19941498"
+    },
+    {
+      "title": "Detect, Respond, and Recover from Cloud Cybersecurity Attacks",
+      "issuer": "Google",
+      "issued": "Nov 2025",
+      "credentialId": "19913045",
+      "category": "security",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/19913045"
+    },
+    {
+      "title": "Cloud Security Risks: Identify and Protect Against Threats",
+      "issuer": "Google",
+      "issued": "Nov 2025",
+      "credentialId": "19913540",
+      "category": "security",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/19913540"
+    },
+    {
+      "title": "Strategies for Cloud Security Risk Management",
+      "issuer": "Google",
+      "issued": "Oct 2025",
+      "credentialId": "19423652",
+      "category": "security",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/19423652"
+    },
+    {
+      "title": "Introduction to Security Principles in Cloud Computing",
+      "issuer": "Google",
+      "issued": "Aug 2025",
+      "credentialId": "17507245",
+      "category": "security",
+      "url": "https://www.skills.google/public_profiles/d777239f-6de3-4329-9460-91cdd23bcf92/badges/17507245"
+    },
+    {
+      "title": "Python Full Stack Development Certificate",
+      "issuer": "Inmakes Infotech Pvt Ltd",
+      "issued": "Oct 2023",
+      "credentialId": "3-Month Intensive",
+      "category": "fullstack",
+      "url": "https://www.linkedin.com/in/antony-c-p-845948274/"
+    }
+  ]
+}

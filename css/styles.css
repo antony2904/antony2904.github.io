@@ -988,9 +988,58 @@ html[data-theme='light'] .profile-card__terminal {
 .lang-bar-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   font-size: 0.82rem;
   margin-bottom: 0.5rem;
   color: var(--text-secondary);
+}
+
+.sync-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-accent);
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sync-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.2);
+  transform: translateY(-1px);
+}
+
+.sync-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.sync-btn__icon {
+  width: 13px;
+  height: 13px;
+}
+
+.sync-btn.is-syncing .sync-btn__icon {
+  animation: spinIcon 0.9s linear infinite;
+}
+
+@keyframes spinIcon {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .lang-bar {

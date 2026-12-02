@@ -318,7 +318,22 @@
           <div class="github-telemetry__langs">
             <div class="lang-bar-header">
               <span>Repository Language Distribution</span>
-              <span id="ghSyncStatus" class="mono-muted">Live API</span>
+              <div class="sync-inline">
+                <span id="ghSyncStatus" class="mono-muted">Live API</span>
+                <button
+                  type="button"
+                  id="syncNowBtn"
+                  class="sync-btn"
+                  title="Force refresh LinkedIn & GitHub portfolio data"
+                  aria-label="Sync portfolio from LinkedIn and GitHub"
+                >
+                  <svg class="icon sync-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                    <path d="M21 3v6h-6" />
+                  </svg>
+                  <span>Sync Now</span>
+                </button>
+              </div>
             </div>
             <div class="lang-bar" id="langBar" aria-label="GitHub language distribution"></div>
             <div class="lang-legend" id="langLegend"></div>
