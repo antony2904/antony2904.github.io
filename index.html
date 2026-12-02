@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antony C P — AI & ML Engineer | Python Full Stack Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Antony C P — Artificial Intelligence Intern at Skillpod Academy & Python Full Stack Developer specializing in Python, FastAPI, Django, React, and Machine Learning."
+  />
+  <meta property="og:title" content="Antony C P — AI & ML | Python Full Stack Developer" />
+  <meta
+    property="og:description"
+    content="Explore AI/ML models, FastAPI & Django web systems, Google Cloud certifications, and live GitHub projects by Antony C P."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://antony2904.github.io/assets/antony-portrait.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Interactive Neural Constellation Background -->
+  <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--one" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--two" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary Navigation">
+      <a href="#hero" class="nav__brand">
+        <span class="nav__brand-mark">&lt;A/&gt;</span>
+        <span class="nav__brand-text">Antony<span class="accent">.cp</span></span>
+      </a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#experience" class="nav__link">Experience</a></li>
+        <li><a href="#projects" class="nav__link">GitHub Projects</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#certifications" class="nav__link">Certifications</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle Dark / Light Mode"
+        >
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com/antony2904"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--sm btn--ghost nav__github-btn"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button
+          class="nav__hamburger"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="status-pill reveal" data-delay="0">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>AI Intern @ Skillpod Academy · Kochi, India</span>
+          </div>
+
+          <h1 class="hero__title reveal" data-delay="80">
+            Hi, I'm <span class="gradient-text">Antony C P</span>
+          </h1>
+
+          <p class="hero__subtitle reveal" data-delay="160">
+            <span class="hero__role-prefix">Building with</span>
+            <span class="hero__typewriter" id="typewriterText">AI &amp; Machine Learning</span>
+            <span class="hero__cursor" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero__description reveal" data-delay="240">
+            Python Full Stack Developer &amp; B.Tech Computer Science candidate bridging
+            <strong>production web engineering</strong> (FastAPI, Django, Flask, React) with
+            <strong>applied AI/ML &amp; Google Cloud data systems</strong>.
+          </p>
+
+          <div class="hero__cta reveal" data-delay="320">
+            <a href="#projects" class="btn btn--primary magnetic">
+              <span>Explore Live Projects</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/antony-c-p-845948274/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline magnetic"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              <span>LinkedIn Profile</span>
+            </a>
+          </div>
+
+          <div class="hero__stats reveal" data-delay="400">
+            <div class="stat-item">
+              <span class="stat-item__value" data-count="18" id="statRepos">18</span>
+              <span class="stat-item__label">GitHub Repos</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value" data-count="10">10</span>
+              <span class="stat-item__label">Google Cloud Badges</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value" data-count="5">5</span>
+              <span class="stat-item__label">Roles &amp; Internships</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value" data-count="1828" data-suffix="+">1828+</span>
+              <span class="stat-item__label">LinkedIn Network</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" data-delay="200">
+          <div class="profile-card tilt-card" data-tilt>
+            <div class="profile-card__glow" aria-hidden="true"></div>
+            <div class="profile-card__header">
+              <div class="profile-card__avatar-wrap">
+                <img
+                  src="assets/antony-portrait.jpg"
+                  alt="Antony C P portrait"
+                  class="profile-card__avatar"
+                  id="heroAvatar"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="profile-card__avatar-fallback" aria-hidden="true">AC</div>
+                <span class="profile-card__badge" title="Verified Developer">✓</span>
+              </div>
+              <div>
+                <h2 class="profile-card__name">Antony C P</h2>
+                <p class="profile-card__handle">@antony2904 · Kochi, Kerala</p>
+              </div>
+            </div>
+
+            <div class="profile-card__terminal">
+              <div class="terminal__bar">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+                <span class="terminal__title">antony_profile.py</span>
+              </div>
+              <pre class="terminal__code"><code><span class="tok-kw">class</span> <span class="tok-cls">AntonyCP</span>:
+    role = <span class="tok-str">"AI Intern &amp; Python Full Stack Dev"</span>
+    org = <span class="tok-str">"Skillpod Academy"</span>
+    stack = [<span class="tok-str">"Python"</span>, <span class="tok-str">"FastAPI"</span>, <span class="tok-str">"Django"</span>, <span class="tok-str">"React"</span>]
+    ml_tools = [<span class="tok-str">"Scikit-learn"</span>, <span class="tok-str">"Pandas"</span>, <span class="tok-str">"GenAI"</span>]
+    cloud = <span class="tok-str">"Google Cloud (10 Badges)"</span></code></pre>
+            </div>
+
+            <div class="profile-card__footer">
+              <span class="live-sync" id="githubSyncBadge">
+                <span class="live-sync__pulse"></span>
+                <span>Syncing GitHub API...</span>
+              </span>
+              <a href="#contact" class="profile-card__link">Hire / Collaborate →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Education Highlights -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">01 / Profile Summary</span>
+          <h2 class="section__title">Engineering AI Solutions &amp; Scalable Web Systems</h2>
+        </div>
+
+        <div class="about__grid">
+          <article class="glass-card about__bio reveal">
+            <h3>About Me</h3>
+            <p>
+              I am currently pursuing a <strong>Bachelor of Computer Science</strong> at
+              <strong>Aishwarya College of Engineering and Technology</strong> (expected graduation June 2027),
+              having strengthened my engineering foundation through Python Full Stack Development training at
+              <strong>Inmakes Infotech Pvt Ltd</strong>.
+            </p>
+            <p>
+              As an <strong>Artificial Intelligence Intern at Skillpod Academy</strong>, I build and evaluate
+              end-to-end AI/ML workflows—spanning data preprocessing, feature engineering, predictive modeling with
+              <strong>Python, NumPy, Pandas, and Scikit-learn</strong>, and exploring Generative AI and LLMs to solve
+              real-world business challenges.
+            </p>
+            <div class="about__tags">
+              <span class="tag">Open to AI/ML &amp; Full-Stack Roles</span>
+              <span class="tag">Web Development Services</span>
+              <span class="tag">500+ LinkedIn Connections</span>
+            </div>
+          </article>
+
+          <article class="glass-card about__education reveal" data-delay="120">
+            <h3>Education</h3>
+            <div class="edu-list" id="educationList"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">02 / Career Journey</span>
+          <h2 class="section__title">Experience &amp; Industry Roles</h2>
+          <p class="section__subtitle">
+            Hands-on roles across AI engineering, Python full-stack web development, and technical operations.
+          </p>
+        </div>
+
+        <div class="timeline" id="experienceTimeline">
+          <div class="timeline__rail" aria-hidden="true">
+            <div class="timeline__rail-fill" id="timelineFill"></div>
+          </div>
+          <!-- Rendered dynamically from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Live GitHub Connected Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">03 / Connected to GitHub API</span>
+          <h2 class="section__title">Projects &amp; Live Repositories</h2>
+          <p class="section__subtitle">
+            Synchronized in real time with
+            <a href="https://github.com/antony2904" target="_blank" rel="noopener noreferrer" class="inline-link">
+              github.com/antony2904
+            </a>
+            — showcasing pinned ML systems, FastAPI microservices, and full-stack builds.
+          </p>
+        </div>
+
+        <!-- Live GitHub Banner & Language Breakdown -->
+        <div class="github-telemetry glass-card reveal" id="githubTelemetry">
+          <div class="github-telemetry__profile">
+            <img
+              src="https://avatars.githubusercontent.com/u/123981236?v=4"
+              alt="GitHub Avatar"
+              class="github-telemetry__avatar"
+            />
+            <div>
+              <div class="github-telemetry__title-row">
+                <strong id="ghName">Antony C P</strong>
+                <span class="mono-badge" id="ghLogin">@antony2904</span>
+              </div>
+              <p class="github-telemetry__bio" id="ghBio">Python Full Stack Developer · Skillpod · Kochi</p>
+            </div>
+          </div>
+
+          <div class="github-telemetry__metrics">
+            <div class="mini-metric">
+              <span class="mini-metric__num" id="ghRepoCount">18</span>
+              <span class="mini-metric__lbl">Public Repos</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-metric__num" id="ghFollowers">0</span>
+              <span class="mini-metric__lbl">Followers</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-metric__num" id="ghFollowing">1</span>
+              <span class="mini-metric__lbl">Following</span>
+            </div>
+          </div>
+
+          <div class="github-telemetry__langs">
+            <div class="lang-bar-header">
+              <span>Repository Language Distribution</span>
+              <span id="ghSyncStatus" class="mono-muted">Live API</span>
+            </div>
+            <div class="lang-bar" id="langBar" aria-label="GitHub language distribution"></div>
+            <div class="lang-legend" id="langLegend"></div>
+          </div>
+        </div>
+
+        <!-- Project Filters & Search -->
+        <div class="project-controls reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-pill is-active" data-filter="featured" type="button">Pinned &amp; Featured</button>
+            <button class="filter-pill" data-filter="ai" type="button">AI &amp; ML</button>
+            <button class="filter-pill" data-filter="backend" type="button">FastAPI &amp; Python</button>
+            <button class="filter-pill" data-filter="web" type="button">Web &amp; Frontend</button>
+            <button class="filter-pill" data-filter="all" type="button">All Repositories</button>
+          </div>
+
+          <label class="search-box">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="search"
+              id="projectSearch"
+              placeholder="Search repositories..."
+              aria-label="Search GitHub repositories"
+            />
+          </label>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">04 / Technical Arsenal</span>
+          <h2 class="section__title">Skills &amp; Technologies</h2>
+          <p class="section__subtitle">
+            Curated from production internships, AI/ML research assignments, and full-stack coursework.
+          </p>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Cloud Certifications -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">05 / Verified Credentials</span>
+          <h2 class="section__title">Licenses &amp; Google Cloud Certifications</h2>
+          <p class="section__subtitle">
+            10 verified Google Cloud Skills Boost badges across Cloud Data Analytics &amp; Cloud Cybersecurity, plus Python Full-Stack certification.
+          </p>
+        </div>
+
+        <div class="cert-controls reveal">
+          <button class="filter-pill is-active" data-cert-filter="all" type="button">All (11)</button>
+          <button class="filter-pill" data-cert-filter="data" type="button">Cloud Data Analytics (5)</button>
+          <button class="filter-pill" data-cert-filter="security" type="button">Cloud Cybersecurity (5)</button>
+          <button class="filter-pill" data-cert-filter="fullstack" type="button">Full Stack (1)</button>
+        </div>
+
+        <div class="certs-grid" id="certsGrid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card glass-card reveal">
+          <div class="contact-card__content">
+            <span class="section__eyebrow">06 / Let's Connect</span>
+            <h2 class="section__title">Open to AI, ML &amp; Full-Stack Opportunities</h2>
+            <p>
+              Looking for an AI/ML Engineer Intern or Python Full Stack Developer? Reach out via email,
+              connect on LinkedIn, or explore my code on GitHub.
+            </p>
+
+            <div class="contact-links">
+              <a href="mailto:antonychalissery2k18@gmail.com" class="contact-chip">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>antonychalissery2k18@gmail.com</span>
+              </a>
+
+              <button type="button" class="btn btn--sm btn--ghost" id="copyEmailBtn">
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-card__socials">
+            <a
+              href="https://www.linkedin.com/in/antony-c-p-845948274/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-tile tilt-card"
+              data-tilt
+            >
+              <span class="social-tile__platform">LinkedIn</span>
+              <span class="social-tile__handle">/in/antony-c-p-845948274</span>
+              <span class="social-tile__meta">1,828+ followers · 500+ connections ↗</span>
+            </a>
+
+            <a
+              href="https://github.com/antony2904"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-tile tilt-card"
+              data-tilt
+            >
+              <span class="social-tile__platform">GitHub</span>
+              <span class="social-tile__handle">@antony2904</span>
+              <span class="social-tile__meta">18+ repositories · Live API synced ↗</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/a_t_n_phyc?igsh=MXh0eWhxdmVqbWRiMg=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-tile tilt-card"
+              data-tilt
+            >
+              <span class="social-tile__platform">Instagram</span>
+              <span class="social-tile__handle">@a_t_n_phyc</span>
+              <span class="social-tile__meta">Personal &amp; Creative Updates ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>
+        Designed &amp; built for <strong>Antony C P</strong> · Kochi, Kerala, India
+      </p>
+      <p class="mono-muted">
+        Powered by GitHub REST API &amp; GitHub Pages · <span id="footerYear"></span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
