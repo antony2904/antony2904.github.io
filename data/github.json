@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-02T05:03:46Z",
+  "lastSyncedAt": "2026-12-03T22:55:07Z",
   "source": "github-actions-sync",
   "pinnedRepoNames": [
     "movie-s",
@@ -15,7 +15,7 @@
     "bio": "Python Full Stack Developer",
     "company": "Skillpod",
     "location": "Kochi",
-    "public_repos": 19,
+    "public_repos": 22,
     "followers": 0,
     "following": 1,
     "avatar_url": "https://avatars.githubusercontent.com/u/123981236?v=4",
@@ -86,6 +86,39 @@
       "forks_count": 0,
       "fork": false,
       "updated_at": "2026-08-09T07:26:11Z",
+      "topics": []
+    },
+    {
+      "name": "Sales-Data-Analysis-Reporting-Tool",
+      "html_url": "https://github.com/antony2904/Sales-Data-Analysis-Reporting-Tool",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-02T06:50:33Z",
+      "topics": []
+    },
+    {
+      "name": "Employee-Expense-Reimbursement",
+      "html_url": "https://github.com/antony2904/Employee-Expense-Reimbursement",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-02T06:02:17Z",
+      "topics": []
+    },
+    {
+      "name": "inventory-control-system",
+      "html_url": "https://github.com/antony2904/inventory-control-system",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-02T05:43:32Z",
       "topics": []
     },
     {
